@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>When the Mountain Calls — an ASCII roguelike</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0b0f16; color: #e8eef6; }
+  body { font-family: ui-monospace, Menlo, Consolas, monospace; }
+  #wrap { display: flex; width: 1280px; height: 720px; margin: 0 auto; }
+  #map { width: 800px; height: 720px; display: block; }
+  #panel { width: 480px; height: 720px; box-sizing: border-box; padding: 10px 14px; background: #171e29; overflow: hidden; font-size: 12.5px; line-height: 1.38; }
+  #panel h2 { font-size: 13.5px; margin: 5px 0 2px; color: #ffb454; }
+  #panel ul { margin: 2px 0 6px; padding-left: 16px; }
+  .encounter { border: 1px solid #39434f; padding: 6px 8px; margin: 8px 0; color: #8fa3b8; }
+  .encounter.hot { border-color: #ff5c5c; color: #ffd9d4; background: #2a1a1e; }
+  #log { border-top: 1px solid #39434f; padding-top: 6px; color: #c7d3e2; font-size: 12px; }
+  #log div { margin: 2px 0; }
+  .dim { color: #8fa3b8; }
+  #seed-form { margin-top: 8px; }
+  #seed-input { background: #10151d; color: #e8eef6; border: 1px solid #39434f; font: inherit; padding: 3px 6px; width: 110px; }
+  button { background: #232e3d; color: #e8eef6; border: 1px solid #39434f; font: inherit; padding: 3px 8px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="map" width="800" height="720"></canvas>
+  <aside id="panel">
+    <div id="seed-line"></div>
+    <div id="region-line"></div>
+    <h2 id="quest-line"></h2>
+    <div id="goal-line"></div>
+    <div id="clue-line" style="margin-top:6px"></div>
+    <h2>Adventurer</h2>
+    <div id="hp-line"></div>
+    <div id="supplies-line"></div>
+    <h2>Gear (pack holds 3 — keys 1-3 drop)</h2>
+    <ul id="gear-list"></ul>
+    <div id="encounter-line" class="encounter"></div>
+    <h2>Trail log</h2>
+    <div id="log"></div>
+    <h2>Legend</h2>
+    <div>@ you · w wolf · g goat · b bandit · W wraith · B beast · G guardian · # rock · T pine (cover) · ^ scree · = ice · - ledge · ~ water · + door · F campfire · A shrine · R rockslide · ! draught · o stones · Ω/Ψ objective · ! over a monster = danger next turn</div>
+    <h2>Controls</h2>
+    <div>Move arrows/WASD, diagonals Y U B N · bump to strike<br>
+    . brace · T throw stone · Q drink · Space wait · A autoplay · R new seed</div>
+    <div id="autoplay-line" class="dim">Press A for autoplay demo.</div>
+    <form id="seed-form"><label>Seed <input id="seed-input" placeholder="e.g. 42"></label> <button type="submit">Climb</button></form>
+    <div class="dim" style="margin-top:6px">Credits: all ASCII art and code original to this entry; no external assets or libraries. Built for make.fun.</div>
+  </aside>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
